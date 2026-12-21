@@ -11,11 +11,11 @@ export default function Home() {
     <section className="hero shell">
       <div className="hero-copy">
         <div className="hero-status"><span className="status-dot"/>{h.location}</div>
-        <p className="eyebrow">{site.name} · {t.role}</p>
+        <p className="eyebrow"><span className="notranslate" translate="no">{site.name}</span> · {t.role}</p>
         <h1>{pt?<>Engenharia que transforma <span>complexidade em resultados.</span></>:<>Engineering that turns <span>complexity into results.</span></>}</h1>
         <p className="hero-intro">{h.intro}</p>
         <div className="hero-actions"><Link className="button primary" href="/engineering">{h.primary} <span aria-hidden="true" className="arrow-icon"></span></Link><a className="button secondary" href={site.linkedin}>{h.secondary} <span aria-hidden="true" className="arrow-icon"></span></a></div>
-        <div className="hero-credentials"><div><b>16+</b><span>{pt?'Anos de experiência':'Years of experience'}</span></div><span className="credential-divider"/><div><b>CAIXA</b><span>{pt?'Serviços financeiros':'Financial services'}</span></div><span className="credential-divider"/><div><b>UnB</b><span>{pt?'Graduação':'University degree'}</span></div></div>
+        <div className="hero-credentials"><div><b>16+</b><span>{pt?'Anos de experiência':'Years of experience'}</span></div><span className="credential-divider"/><div><b>CAIXA</b><span>{pt?'Serviços financeiros':'Financial services'}</span></div><span className="credential-divider"/><div><b className="notranslate" translate="no">UnB</b><span>{pt?'Mestrado em Economia':'Master’s in Economics'}</span><span className="notranslate" translate="no">{pt?'Universidade de Brasília':'University of Brasília'}</span></div></div>
       </div>
       <div className="proof-panel">
         <div className="proof-head"><span className="terminal-mark" aria-hidden="true"><i/><i/><i/></span><span>{h.proof}</span></div>

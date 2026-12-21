@@ -37,9 +37,9 @@ export default function Layout({ children }) {
     <a className="skip-link" href="#main">{t.lang === 'en' ? 'Skip to content' : 'Ir para o conteúdo'}</a>
     <header className="header">
       <div className="shell header-inner">
-        <Link href="/" className="brand" aria-label={site.name + ' — ' + t.labels.home}>
+        <Link href="/" className="brand notranslate" translate="no" aria-label={site.name + ' — ' + t.labels.home}>
           <img src="/images/photo1649723204.jpeg" alt="" width="38" height="38" />
-          <span>Lemonier<span className="brand-last"> Lima</span></span>
+          <span>{site.name}</span>
         </Link>
         <nav aria-label={t.lang === 'en' ? 'Main navigation' : 'Navegação principal'} className="navigation">
           {nav.map(key=><Link href={'/'+key} key={key} aria-current={current === '/'+key || current.startsWith('/'+key+'/') ? 'page' : undefined}>{t.nav[key]}</Link>)}
@@ -56,9 +56,9 @@ export default function Layout({ children }) {
     <main id="main">{children}</main>
     <footer className="footer">
       <div className="shell footer-inner">
-        <div><Link href="/" className="footer-name">Lemonier Lima</Link><p>{t.labels.footer}</p></div>
+        <div><Link href="/" className="footer-name notranslate" translate="no">{site.name}</Link><p>{t.labels.footer}</p></div>
         <div className="footer-links"><a href={site.linkedin}>LinkedIn</a><a href={site.github}>GitHub</a><Link href="/contact">{t.nav.contact}</Link></div>
-        <p className="footer-copy">© {new Date().getFullYear()} Lemonier Lima</p>
+        <p className="footer-copy notranslate" translate="no">© {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>
   </>
