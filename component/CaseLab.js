@@ -39,13 +39,24 @@ function NumberModel({t,index,copy}) {
 }
 function IntegrationModel({copy,t}) {
   const [scenario,setScenario]=useState(0)
+  const [amount,setAmount]=useState(10000)
+  const pt=t.lang==='pt-BR'
+  const money=n=>n.toLocaleString(t.lang,{style:'currency',currency:'BRL',maximumFractionDigits:0})
   return <>
+    <div className="model-input"><label htmlFor="transfer">{pt?'Transferência simulada':'Simulated transfer'}</label><output>{money(amount)}</output><input id="transfer" type="range" min="100" max="20000" step="100" value={amount} onChange={e=>setAmount(Number(e.target.value))}/></div>
     <fieldset className="scenario-chooser"><legend>{copy.value}</legend><div>{copy.options.map((name,i)=><label key={name} className={scenario===i?'selected':''}><input type="radio" name="delivery-scenario" value={i} checked={scenario===i} onChange={()=>setScenario(i)}/><span>{name}</span></label>)}</div></fieldset>
     <div className={'flow-diagram scenario-'+scenario}>
       <div className="flow-main">{[copy.source,copy.queue,copy.consumer,copy.destination].map((n,i)=><div className={'flow-step '+(i===3&&scenario===2?'inactive':'')} key={n}><span className="node-indicator" aria-hidden="true"/>{n}</div>)}</div>
       <div className="flow-branches"><div className={'flow-branch '+(scenario!==0?'active':'')}><span className="node-indicator" aria-hidden="true"/>{copy.retry}</div><div className={'flow-branch '+(scenario===2?'active failure':'')}><span className="node-indicator" aria-hidden="true"/>{copy.dead}</div></div>
     </div>
-    <div className={'scenario-result scenario-'+scenario} role="status"><strong data-testid="model-result">{copy.statuses[scenario]}</strong><p>{copy.explanations[scenario]}</p></div>
+    <div className={'scenario-result scenario-'+scenario} role="status"><strong data-testid="model-result">{copy.statuses[scenario]}</strong><p>{copy.explanations[scenario]}</p>
+      <p style={{marginTop:12}}>{t.lang==='en'?'Expected in Integration Hub':'Resultado esperado no Integration Hub'}</p>
+      <strong>{t.lang==='en'?['1 attempt · 1 posting','2 attempts · 1 posting','3 attempts · 0 postings · DLQ'][scenario]:['1 tentativa · 1 lançamento','2 tentativas · 1 lançamento','3 tentativas · 0 lançamentos · DLQ'][scenario]}</strong></div>
+    <section className="model-benefit" style={{marginTop:16}}>
+      <span>{pt?'Conciliação após a reserva':'Reconciliation after reservation'}</span>
+      {[[pt?'Origem':'Source',-amount],[scenario===2?(pt?'Estorno na origem':'Refund to source'):(pt?'Crédito no destino':'Destination credit'),amount],[pt?'Diferença':'Difference',0]].map(([name,n])=><div key={name} className="graphic-row"><span>{name}</span><b>{money(n)}</b></div>)}
+      <span>{scenario===2?(pt?'O estorno libera a reserva após três rejeições.':'Three rejections trigger a refund.'):(pt?'Dez confirmações repetidas geram um único crédito.':'Ten duplicate submissions yield a single credit.')}</span>
+    </section>
   </>
 }
 export default function CaseLab({t,index}) {

@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration Hub | Conciliação</title>
+<style>
+body{background:#0b1524;color:#eef4f8;font:16px system-ui;max-width:960px;margin:6vh auto;padding:20px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+article,pre{background:#16283a;border:1px solid #34506a;padding:18px;border-radius:12px;overflow:auto}
+b{display:block;font-size:30px;color:#efc372;margin-top:14px}
+input,select,button{font:inherit;padding:10px;border-radius:6px;border:0;max-width:100%;margin:4px 0}
+button{background:#efc372;cursor:pointer}small{color:#9cdac3}
+</style>
+<small id="status">Conectando…</small><h1>Conciliação de transferências</h1>
+<section></section>
+<h2>Enviar R$ 100 fictícios</h2>
+<select aria-label="Cenário"><option value="normal">Normal</option><option value="lost">Resposta perdida</option><option value="persistent">Rejeição persistente</option><option value="transient">Falha temporária</option></select>
+<button id="send">Enviar</button>
+<h2>Auditar operação</h2>
+<input aria-label="Identificador" placeholder="Identificador"><button id="check">Consultar</button>
+<pre>Selecione um cenário ou informe o identificador.</pre>
+<script>
+const $=q=>document.querySelector(q)
+const stream=new EventSource('/events')
+stream.onerror=()=>$('#status').textContent='Reconectando…'
+stream.onmessage=e=>{
+ const data=JSON.parse(e.data)
+ $('#status').textContent='Laboratório local · '+new Date().toLocaleTimeString()
+ $('section').replaceChildren(...Object.entries({posted:'Liquidadas',compensated:'Compensadas',mismatches:'Divergências',inflight:'Em processamento',backlog:'A publicar',balance:'Saldo da origem'}).map(([k,t])=>{
+ const el=document.createElement('article'),n=document.createElement('b')
+ n.textContent=k==='balance'?(data[k]/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):data[k]
+ el.append(t,n);return el
+ }))
+}
+$('#check').onclick=async()=>{
+ const id=encodeURIComponent($('input').value)
+ const read=async path=>(await fetch('/'+path+'/'+id)).json()
+ $('pre').textContent=JSON.stringify([await read('settlements'),await read('audit')],null,2)
+}
+$('#send').onclick=async()=>{
+ const id=crypto.randomUUID()
+ const res=await fetch('/settlements',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,cents:10000,scenario:$('select').value})})
+ if(!res.ok)return $('pre').textContent='Falha no envio'
+ $('input').value=id
+ await $('#check').onclick()
+}
+</script></html>

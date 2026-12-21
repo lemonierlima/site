@@ -1,0 +1,11 @@
+groups:
+  - name: settlement
+    rules:
+      - alert: UnbalancedSettlement
+        expr: hub_mismatches > 0
+      - alert: PendingSettlement
+        expr: hub_inflight > 0
+        for: 60s
+      - alert: HubUnavailable
+        expr: up{job="hub"} == 0
+        for: 20s

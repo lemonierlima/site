@@ -1,0 +1,31 @@
+name: Integration Hub
+on:
+  pull_request:
+    paths: ['labs/integration-hub/**', '.github/workflows/hub.yml']
+  push:
+    branches: [master, feat/integration-hub]
+    paths: ['labs/integration-hub/**', '.github/workflows/hub.yml']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      COMPOSE_PROFILES: observe
+      LOKI_URL: http://loki:3100/loki/api/v1/push
+    defaults:
+      run:
+        working-directory: labs/integration-hub
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build hub && docker compose up --no-build -d --wait --wait-timeout 210
+      - run: docker compose exec -T hub npm test
+      - run: bash chaos.sh
+      - run: bash verify.sh
+      - name: Record reconciled totals
+        run: curl -fsS localhost:3040/summary | jq . >> "$GITHUB_STEP_SUMMARY"
+      - if: failure()
+        run: docker compose logs --tail 25 hub broker broker2 broker3 worker
+      - if: always()
+        run: docker compose down -v

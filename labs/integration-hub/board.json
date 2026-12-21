@@ -1,0 +1,155 @@
+{
+  "uid": "settlement-hub",
+  "title": "Settlement integrity",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Posted",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "hub-metrics"
+      },
+      "targets": [
+        {
+          "expr": "hub_posted",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 2,
+      "title": "Compensated",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "hub-metrics"
+      },
+      "targets": [
+        {
+          "expr": "hub_compensated",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 3,
+      "title": "Mismatches",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "hub-metrics"
+      },
+      "targets": [
+        {
+          "expr": "hub_mismatches",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 4,
+      "title": "Pending",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "hub-metrics"
+      },
+      "targets": [
+        {
+          "expr": "hub_inflight",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 5,
+      "title": "Outbox",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "hub-metrics"
+      },
+      "targets": [
+        {
+          "expr": "hub_backlog",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 6,
+      "title": "Queued messages",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "hub-metrics"
+      },
+      "targets": [
+        {
+          "expr": "sum(rabbitmq_queue_messages_ready)",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 7,
+      "title": "Delivery history",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "hub-logs"
+      },
+      "targets": [
+        {
+          "expr": "{service=\"hub\"}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 8
+      }
+    }
+  ]
+}
