@@ -6,7 +6,7 @@ const {connect}=require('amqplib')
 const url='http://127.0.0.1:3040/settlements'
 const send=body=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
 test('invalid input',async()=>assert.equal((await send({id:'bad',cents:-1})).status,400))
-for(const [scenario,history] of Object.entries({normal:['posted'],transient:['retry','posted'],persistent:['retry','retry','dead']})){
+for(const [scenario,history] of Object.entries({normal:['posted'],lost:['posted'],transient:['retry','posted'],persistent:['retry','retry','dead']})){
   test(scenario,async()=>{
     const id=randomUUID()
     const body={id,cents:12345,scenario}
@@ -20,6 +20,10 @@ for(const [scenario,history] of Object.entries({normal:['posted'],transient:['re
       if(['dead','posted'].includes(item.state))break
       await wait(200)
     }
+    const audit=await (await fetch('http://127.0.0.1:3040/audit/'+id)).json()
+    assert.equal(audit.result?.mismatch,false)
+    assert.equal(audit.entries.length,4)
+    assert.equal(audit.entries.reduce((sum,e)=>sum+e.amount,0),0)
     assert.deepEqual(item.history,history)
     assert.equal(item.postings,scenario==='persistent'?0:1)
     assert.deepEqual(await (await fetch(url+'/'+id)).json(),item)

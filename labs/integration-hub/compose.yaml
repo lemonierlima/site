@@ -4,7 +4,13 @@ services:
     environment:
       POSTGRES_PASSWORD: demo
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      test:
+      - CMD
+      - pg_isready
+      - -h
+      - 127.0.0.1
+      - -U
+      - postgres
       interval: 2s
       retries: 30
   broker:
@@ -12,17 +18,28 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: lab
       RABBITMQ_DEFAULT_PASS: demo
+      RABBITMQ_ERLANG_COOKIE: isolated_demo_cookie
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: +S 2:2
     healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - check_port_connectivity
       interval: 4s
       retries: 30
+    hostname: broker
+    volumes:
+    - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    - ./enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
   cache:
     image: redis:7-alpine
   jaeger:
     image: jaegertracing/all-in-one:1.68.0
     environment:
-      COLLECTOR_OTLP_ENABLED: "true"
-    ports: ["127.0.0.1:16686:16686"]
+      COLLECTOR_OTLP_ENABLED: 'true'
+    ports:
+    - 127.0.0.1:16686:16686
   hub:
     build: .
     restart: on-failure
@@ -32,13 +49,108 @@ services:
       AMQP_URL: amqp://lab:demo@broker
       OTEL_SERVICE_NAME: integration-hub
       OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
-    ports: ["127.0.0.1:3040:3040"]
+    ports:
+    - 127.0.0.1:3040:3040
     depends_on:
-      db: {condition: service_healthy}
-      broker: {condition: service_healthy}
-      cache: {condition: service_started}
-      jaeger: {condition: service_started}
+      db:
+        condition: service_healthy
+      broker:
+        condition: service_healthy
+      cache:
+        condition: service_started
+      jaeger:
+        condition: service_started
+      broker3:
+        condition: service_healthy
+      destination:
+        condition: service_started
     healthcheck:
-      test: ["CMD","node","-e","fetch('http://127.0.0.1:3040/health').then(r=>process.exit(r.ok?0:1))"]
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:3040/health').then(r=>process.exit(r.ok?0:1))
       interval: 3s
       retries: 20
+    image: local/hub:lab
+  broker2:
+    image: rabbitmq:4
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: demo
+      RABBITMQ_ERLANG_COOKIE: isolated_demo_cookie
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: +S 2:2
+    healthcheck:
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - check_port_connectivity
+      interval: 4s
+      retries: 30
+    hostname: broker2
+    volumes:
+    - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    - ./enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+    depends_on:
+      broker:
+        condition: service_healthy
+  broker3:
+    image: rabbitmq:4
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: demo
+      RABBITMQ_ERLANG_COOKIE: isolated_demo_cookie
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: +S 2:2
+    healthcheck:
+      test:
+      - CMD
+      - rabbitmq-diagnostics
+      - -q
+      - check_port_connectivity
+      interval: 4s
+      retries: 30
+    hostname: broker3
+    volumes:
+    - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+    - ./enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+    depends_on:
+      broker2:
+        condition: service_healthy
+  destination:
+    image: local/hub:lab
+    command:
+    - node
+    - destination.cjs
+    environment:
+      DATABASE_URL: postgres://postgres:demo@db:5432/postgres
+    pull_policy: never
+  worker:
+    image: local/hub:lab
+    restart: on-failure
+    environment:
+      DATABASE_URL: postgres://postgres:demo@db:5432/postgres
+      REDIS_URL: redis://cache:6379
+      AMQP_URL: amqp://lab:demo@broker
+      OTEL_SERVICE_NAME: integration-hub
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+      WORKER: '1'
+    depends_on:
+      hub:
+        condition: service_healthy
+    deploy:
+      replicas: 2
+    pull_policy: never
+  k6:
+    image: grafana/k6:latest
+    profiles:
+    - load
+    volumes:
+    - ./load.js:/load.js:ro
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+    - 127.0.0.1:9090:9090
+    volumes:
+    - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    - ./alerts.yml:/etc/prometheus/alerts.yml:ro

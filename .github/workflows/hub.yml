@@ -16,8 +16,9 @@ jobs:
         working-directory: labs/integration-hub
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose up --build -d --wait --wait-timeout 150
+      - run: docker compose build hub && docker compose up --no-build -d --wait --wait-timeout 150
       - run: docker compose exec -T hub npm test
+      - run: bash chaos.sh
       - if: failure()
         run: docker compose logs --tail 50 hub
       - if: always()
