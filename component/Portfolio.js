@@ -100,7 +100,20 @@ export function CaseDetail({ slug }) {
       <div><h2>{pt?'Decisão técnica relevante':'Relevant engineering decision'}</h2><p>{insight.decision}</p></div>
     </section>
     <div className="shell case-workspace" id="interactive-case">
-      <CaseLab t={t} index={index}/>
+      <div style={{minWidth:0}}>
+        {index===0 && <section className="panel" style={{marginBottom:20}}>
+          <p className="eyebrow">{pt?'Experimento independente · SQLite':'Independent experiment · SQLite'}</p>
+          <h2>{pt?'Extrato bancário com 250 mil lançamentos sintéticos':'Account statements across 250,000 synthetic entries'}</h2>
+          <p>{pt?'Tempo de resposta p95 em HTTP local. O índice eliminou a ordenação temporária e preservou o conteúdo das 120 respostas comparadas.':'Local HTTP p95 latency. The index removed the temporary sort and preserved all 120 response bodies.'}</p>
+          {['9.957','1.085'].map((v,i)=><div className="latency-bar" key={v}>
+            <div className="bar-label"><span>{(pt?['Varredura da tabela','Índice de cobertura']:['Table scan','Covering index'])[i]}</span><b>{pt?v.replace('.',','):v} ms</b></div>
+            <div className="bar-track"><div className={i?'bar-fill':'bar-fill old'} style={{width:i?'10.9%':'100%'}}/></div>
+          </div>)}
+          <p className="fine-print">{pt?'Medição do laboratório, separada do resultado profissional acima.':'Lab measurements are separate from the professional result above.'}</p>
+          <a className="button primary" href="https://github.com/lemonierlima/site/tree/feat/professional-portfolio-2026/labs/ledger-api">{pt?'Ver código, testes e medições no GitHub':'Review code, tests and measurements on GitHub'}</a>
+        </section>}
+        <CaseLab t={t} index={index}/>
+      </div>
       <aside className="case-story">
         <div><h2>{t.labels.context}</h2><p>{c.context}</p></div>
         <div><h2>{t.labels.contribution}</h2><p>{c.contribution}</p></div>
