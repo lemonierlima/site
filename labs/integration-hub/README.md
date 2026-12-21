@@ -1,47 +1,61 @@
-# Integration Hub | Settlement reconciliation
+# Integration Hub · Transfer reconciliation
 
-A payment partner may repeat a confirmation after a timeout. One settlement must produce at most one posting. This independent synthetic lab exercises concurrent duplicates, recovery and isolation with NestJS, RabbitMQ, PostgreSQL, Redis and OpenTelemetry.
+What if the recipient records a credit but loses the reply? This independent lab reserves integer cents once, retries the same transfer ID and reconciles the receiver's record with the local journal. It uses synthetic data only.
+
+## Reproduce
+
+Use Docker Compose on an isolated machine with a fresh project. Demo credentials and unauthenticated endpoints are for loopback only. Start in this directory.
+
+```sh
+export COMPOSE_PROFILES=observe
+export LOKI_URL=http://loki:3100/loki/api/v1/push
+docker compose build hub
+docker compose up --no-build -d --wait --wait-timeout 210
+docker compose exec -T hub npm test
+bash chaos.sh
+bash verify.sh
+```
+
+Run these drills only on a disposable, empty stack before any manual submissions. They stop containers, expect exact totals, use curl and jq, and generate 1,000 synthetic transfers. To explore manually, open [Operations](http://localhost:3040/console), select lost response and submit. Look up the ID again after five seconds. Stop with docker compose down. To omit Grafana and Loki unset both environment variables and skip verify.sh.
+
+## Transfer lifecycle
 
 ```mermaid
 flowchart LR
-  Partner -->|POST| API
-  API -->|single transaction| Outbox[(Settlement and outbox)]
-  Outbox --> Relay -->|confirmed publish| RabbitMQ
-  RabbitMQ --> Consumer
-  Consumer -->|success| Postings[(Unique postings)]
-  Consumer -->|scheduled retry| Outbox
-  Consumer -->|reject| DLQ
-  Consumer --> Jaeger
-  API -->|terminal reads| Redis
+  API -->|reserve and enqueue| PG[(PostgreSQL)]
+  PG --> Relay -->|publisher confirms| Q[RabbitMQ quorum]
+  Q --> Workers[Two consumers]
+  Workers -->|same ID on retry| Receiver
+  Receiver --> Receipts[(Receipt table)]
+  Workers -->|post or reverse| PG
+  Workers -->|final rejection| DLQ
+  PG --> Audit[Reconciliation view]
+  Audit --> SSE[Operations console]
+  API --> Redis
 ```
 
-## Run with Docker Compose
+POST /settlements accepts id, cents and scenario. GET /settlements/:id reads the projection. GET /audit/:id returns journal entries and the terminal comparison. Duplicate input yields one acceptance and nine repeat acknowledgements in each ten-request test. Changing the amount returns 409.
 
-From labs/integration-hub on an isolated demo machine:
+| Scenario | Destination behavior | Final posting |
+| --- | --- | --- |
+| normal | accepts immediately | 1 |
+| transient | rejects once then accepts | 1 |
+| persistent | rejects three times, reserve refunded, message dead-lettered | 0 |
+| lost | commits, drops the reply, confirms existing receipt on retry | 1 |
 
-```sh
-docker compose up --build -d --wait
-docker compose exec -T hub npm test
-curl -H 'Content-Type: application/json' -d '{"id":"demo-42","cents":12345,"scenario":"transient"}' http://localhost:3040/settlements
-curl http://localhost:3040/settlements/demo-42
-```
+The source wallet starts at 10 billion cents. The reserve moves funds from source to clearing. Finalization moves them to destination or back to source. Each pair commits atomically. The journal rebuilds balances independently of the mutable wallet. The reconciliation view checks terminal entries, clearing, credit, receipt and posting. History records logical outcomes. A network retry uses the same attempt number. Three transport failures open a per-worker circuit for three seconds. Unknown outcomes stay reserved for retry. Only explicit business rejection permits reversal.
 
-Repeat the GET after two seconds. Inspect settlement.consume spans at http://localhost:16686. Stop with docker compose down. Use only synthetic inputs. The stack uses disposable credentials, local ports and no user authentication.
+## Operations
 
-| Scenario | Expected history | Postings |
-| --- | --- | ---: |
-| normal | posted | 1 |
-| transient | retry → posted | 1 |
-| persistent | retry → retry → dead | 0 |
+- [Grafana](http://localhost:3000/d/settlement-hub) shows in-flight transfers, compensations, queue depth, mismatches and Loki logs. Use the local Grafana first-login flow.
+- [Jaeger](http://localhost:16686) links each publish span to delivery. Each retry starts a separate trace. Logs exclude amounts and account details.
+- [Prometheus](http://localhost:9090/alerts) evaluates zero mismatches, sustained pending work and API availability. Rules have no external paging destination. Pending backlog is a coarse signal, not individual transfer age.
+- k6 gates acceptance p95 below one second and checks all responses. The shell separately checks terminal counts, zero pending work and zero reconciliation mismatches. These are lab targets, not production commitments.
 
-The contract sends ten concurrent submissions per scenario. An identical repeat returns HTTP 202 with duplicate=true. Changing cents or scenario for that ID returns 409. The persistent case checks the message ID in the dead-letter queue on a fresh broker.
+## Scope and failure boundaries
 
-## Failure boundaries
-
-The outbox commits with the settlement. A crash after broker confirmation can republish a message. The consumer locks the settlement row, checks the next attempt and commits the posting and history before acknowledgement. A primary key provides a second guard. Retry delays are one and two seconds. PostgreSQL is authoritative. Redis caches final reads for 30 seconds.
-
-This is an at-least-once lab with one application process. The simulated destination is a local table. External payment providers require their own idempotency support and reconciliation. A single broker and its dead-letter routing do not guarantee recovery from storage loss. Infrastructure errors requeue separately from the three simulated business attempts.
+The gateway, workers and receiver are separate processes sharing one PostgreSQL instance with separate tables. The design uses a journal for balance replay and SQL read models. The database and primary broker connection remain single points of failure. The chaos drill stops a secondary node, Redis, workers and the receiver. It does not simulate region loss. Queue delivery is at least once. Redis caches final reads for 30 seconds. Loki delivery is best effort. Pending unknown transfers require operational investigation during prolonged outages. The public portfolio is an illustrative model, separate from the local stack.
 
 ## Português
 
-O laboratório simula confirmações repetidas de pagamento. A chave da liquidação impede duplicidade. Uma falha temporária permite nova tentativa e uma falha persistente envia a mensagem para análise. Os três cenários são independentes da experiência profissional com mais de 70 integrações.
+O teste compara a reserva, o crédito e o estorno. O cenário de resposta perdida verifica se uma segunda tentativa reconhece o crédito já registrado. O console local permite consultar o histórico pelo identificador. A demonstração é independente dos sistemas bancários reais.

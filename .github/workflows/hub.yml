@@ -23,6 +23,8 @@ jobs:
       - run: docker compose exec -T hub npm test
       - run: bash chaos.sh
       - run: bash verify.sh
+      - name: Record reconciled totals
+        run: curl -fsS localhost:3040/summary | jq . >> "$GITHUB_STEP_SUMMARY"
       - if: failure()
         run: docker compose logs --tail 25 hub broker broker2 broker3 worker
       - if: always()
