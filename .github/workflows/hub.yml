@@ -1,0 +1,24 @@
+name: Integration Hub
+on:
+  pull_request:
+    paths: ['labs/integration-hub/**', '.github/workflows/hub.yml']
+  push:
+    branches: [master, feat/integration-hub]
+    paths: ['labs/integration-hub/**', '.github/workflows/hub.yml']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: labs/integration-hub
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build -d --wait --wait-timeout 150
+      - run: docker compose exec -T hub npm test
+      - if: failure()
+        run: docker compose logs --tail 50 hub
+      - if: always()
+        run: docker compose down -v
