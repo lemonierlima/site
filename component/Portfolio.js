@@ -1,3 +1,4 @@
+import InvoicePanel from './InvoicePanel'
 import LedgerPanel from './LedgerPanel'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -109,6 +110,7 @@ export function CaseDetail({ slug }) {
           <p>{pt?'O laboratório envia dez requisições simultâneas por cenário. O PostgreSQL guarda o histórico de cada tentativa e impede que a mesma liquidação gere dois lançamentos.':'The lab sends ten concurrent requests per scenario. PostgreSQL records each attempt and prevents duplicate postings for the same settlement.'}</p>
           <p>{pt?'Se o crédito ocorrer e a resposta se perder, o serviço consulta o recibo na nova tentativa. Uma rejeição definitiva aciona o estorno.':'If the reply is lost after credit, the receiver checks its receipt on retry. A final rejection triggers a refund.'}</p><a className="text-link" href="https://github.com/lemonierlima/site/tree/feat/integration-hub/labs/integration-hub">{pt?'Ver arquitetura, código e testes':'Explore architecture, code and tests'} ↗</a>
         </section>}
+        {index===2 && <InvoicePanel pt={pt}/>}
         <CaseLab t={t} index={index}/>
       </div>
       <aside className="case-story">

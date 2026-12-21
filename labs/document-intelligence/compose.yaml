@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: demo
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","postgres"]
+      interval: 3s
+      retries: 30
+  objects:
+    image: motoserver/moto:5.1.5
+  api:
+    build: .
+    restart: on-failure
+    ports: ["127.0.0.1:8060:8000"]
+    environment:
+      DATABASE_URL: postgres://postgres:demo@db:5432/postgres
+      ACCESS: labdemo
+      SECRET: synthetic-demo
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+    depends_on:
+      db: {condition: service_healthy}
+      objects: {condition: service_started}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/review')"]
+      interval: 3s
+      retries: 30
+  ollama:
+    image: ollama/ollama
+    profiles: [llm]
