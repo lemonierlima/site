@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ledger_demo
+      POSTGRES_DB: ledger
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
+      - ./index.sql:/docker-entrypoint-initdb.d/02-index.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "ledger"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    build: .
+    ports: ["127.0.0.1:3030:3030"]
+    environment:
+      HOST: 0.0.0.0
+      DATABASE_URL: postgres://postgres:ledger_demo@db:5432/ledger
+    depends_on:
+      db:
+        condition: service_healthy

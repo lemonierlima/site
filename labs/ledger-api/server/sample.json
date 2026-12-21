@@ -1,0 +1,93 @@
+{
+  "postgres": "17.12",
+  "node": "v24.24.0",
+  "runs": 400,
+  "warmup": 40,
+  "rows": 250000,
+  "pool": 8,
+  "phases": [
+    {
+      "indexed": false,
+      "clients": 1,
+      "rps": 95,
+      "p50": 10.019,
+      "p95": 14.428,
+      "p99": 17.467
+    },
+    {
+      "indexed": false,
+      "clients": 8,
+      "rps": 314,
+      "p50": 23.908,
+      "p95": 37.416,
+      "p99": 77.607
+    },
+    {
+      "indexed": false,
+      "clients": 24,
+      "rps": 349,
+      "p50": 67.652,
+      "p95": 83.905,
+      "p99": 93.141
+    },
+    {
+      "indexed": true,
+      "clients": 1,
+      "rps": 1791,
+      "p50": 0.531,
+      "p95": 0.65,
+      "p99": 0.733
+    },
+    {
+      "indexed": true,
+      "clients": 8,
+      "rps": 3034,
+      "p50": 2.489,
+      "p95": 3.415,
+      "p99": 6.193
+    },
+    {
+      "indexed": true,
+      "clients": 24,
+      "rps": 3428,
+      "p50": 6.283,
+      "p95": 13.735,
+      "p99": 15.502
+    }
+  ],
+  "before": [
+    "Limit  (cost=5664.99..5667.98 rows=26 width=12) (actual time=8.328..9.252 rows=26 loops=1)",
+    "  Buffers: shared hit=1359",
+    "  ->  Gather Merge  (cost=5664.99..5681.78 rows=146 width=12) (actual time=8.326..9.248 rows=26 loops=1)",
+    "        Workers Planned: 1",
+    "        Workers Launched: 1",
+    "        Buffers: shared hit=1359",
+    "        ->  Sort  (cost=4664.98..4665.35 rows=146 width=12) (actual time=7.094..7.096 rows=21 loops=2)",
+    "              Sort Key: day DESC, id DESC",
+    "              Sort Method: top-N heapsort  Memory: 26kB",
+    "              Buffers: shared hit=1359",
+    "              Worker 0:  Sort Method: top-N heapsort  Memory: 26kB",
+    "              ->  Parallel Seq Scan on ledger  (cost=0.00..4660.82 rows=146 width=12) (actual time=0.253..7.063 rows=124 loops=2)",
+    "                    Filter: ((day >= 1) AND (day <= 365) AND (account = 42) AND (ROW(day, id) < ROW(366, 1)))",
+    "                    Rows Removed by Filter: 124876",
+    "                    Buffers: shared hit=1352",
+    "Planning:",
+    "  Buffers: shared hit=30",
+    "Planning Time: 0.122 ms",
+    "Execution Time: 9.307 ms"
+  ],
+  "buildMs": 104.44,
+  "indexBytes": 7897088,
+  "after": [
+    "Limit  (cost=0.42..1.49 rows=26 width=12) (actual time=0.031..0.035 rows=26 loops=1)",
+    "  Buffers: shared hit=1 read=3",
+    "  ->  Index Only Scan using statement_idx on ledger  (cost=0.42..10.64 rows=249 width=12) (actual time=0.030..0.032 rows=26 loops=1)",
+    "        Index Cond: ((account = 42) AND (day >= 1) AND (day <= 365) AND (ROW(day, id) < ROW(366, 1)))",
+    "        Heap Fetches: 0",
+    "        Buffers: shared hit=1 read=3",
+    "Planning:",
+    "  Buffers: shared hit=4 read=1",
+    "Planning Time: 0.129 ms",
+    "Execution Time: 0.047 ms"
+  ]
+}

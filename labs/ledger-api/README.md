@@ -1,4 +1,6 @@
 # Ledger API | Faster account statements
+ 
+**[Explore the NestJS and PostgreSQL concurrent benchmark](server/README.md)**
 
 [Português](#em-português) · [Raw measurements and query plans](results.json) · [HTTP service](ledger.mjs) · [Tests](ledger.test.mjs)
 
