@@ -42,3 +42,16 @@ for(const [scenario,history] of Object.entries({normal:['posted'],lost:['posted'
     }
   })
 }
+test('operations read model and journal replay',async()=>{
+  const base='http://127.0.0.1:3040'
+  const read=async()=> (await fetch(base+'/summary')).json()
+  const totals=await read()
+  assert.equal(totals.mismatches,0)
+  assert.match(await (await fetch(base+'/metrics')).text(),/hub_mismatches 0/)
+  assert.match(await (await fetch(base+'/console')).text(),/EventSource/)
+  const response=await fetch(base+'/events',{signal:AbortSignal.timeout(8000)})
+  const reader=response.body.getReader()
+  let frame=''
+  while(!frame.includes('mismatches'))frame+=new TextDecoder().decode((await reader.read()).value)
+  await reader.cancel()
+})

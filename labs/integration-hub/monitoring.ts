@@ -7,7 +7,7 @@ export async function snapshot(db:Pool){
     (SELECT count(*)::int FROM settlements WHERE state IN ('pending','retry')) inflight,
     count(*) FILTER(WHERE state='posted')::int posted,
     count(*) FILTER(WHERE state='dead')::int compensated,
-    count(*) FILTER(WHERE mismatch)::int mismatches,
+    (count(*) FILTER(WHERE mismatch) + (SELECT count(*) FROM replayed_balances r JOIN wallet w ON r.account=w.name WHERE r.balance<>w.balance))::int mismatches,
     (SELECT balance FROM wallet WHERE name='source') balance
     FROM reconciliation`)).rows[0]
 }

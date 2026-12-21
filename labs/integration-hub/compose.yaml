@@ -30,7 +30,6 @@ services:
       retries: 30
     hostname: broker
     volumes:
-    - ./rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
     - ./enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
   cache:
     image: redis:7-alpine
@@ -135,6 +134,7 @@ services:
       OTEL_SERVICE_NAME: integration-hub
       OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
       WORKER: '1'
+      LOKI_URL: ${LOKI_URL:-}
     depends_on:
       hub:
         condition: service_healthy
@@ -154,3 +154,14 @@ services:
     volumes:
     - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
     - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+  loki:
+    image: grafana/loki:3.5.0
+    profiles: [observe]
+  grafana:
+    image: grafana/grafana:12.0.2
+    profiles: [observe]
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./sources.yaml:/etc/grafana/provisioning/datasources/hub.yaml:ro
+      - ./panels.yaml:/etc/grafana/provisioning/dashboards/hub.yaml:ro
+      - ./board.json:/var/lib/grafana/dashboards/hub.json:ro

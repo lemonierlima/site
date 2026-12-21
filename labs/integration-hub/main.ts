@@ -35,6 +35,8 @@ async function transaction<T>(fn:(c:PoolClient)=>Promise<T>){
 
 @Controller()
 class Hub {
+  @Get('console') @Header('Content-Type','text/html')
+  dashboard(){return readFileSync('console.html','utf8')}
   @Get('summary')
   summary(){return snapshot(db)}
   @Sse('events')
@@ -147,6 +149,7 @@ async function start(){
       const state=await processEvent(id,attempt)
       span.setAttributes({attempt,outcome:state})
       console.log(JSON.stringify({attempt,state,trace:span.spanContext().traceId}))
+      if(process.env.LOKI_URL)void fetch(process.env.LOKI_URL,{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(1500),body:JSON.stringify({streams:[{stream:{service:"hub"},values:[[Date.now()+"000000",JSON.stringify({attempt,state,trace:span.spanContext().traceId})]]}]})}).catch(()=>{})
       if(state==='dead')ch.nack(msg,false,false)
       else ch.ack(msg)
     }catch{

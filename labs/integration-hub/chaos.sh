@@ -15,7 +15,7 @@ docker compose exec -T broker rabbitmqctl cluster_status | grep rabbit@broker3
 docker compose stop broker3 cache
 docker compose stop worker
 send pending
-docker compose start worker
+docker start $(docker compose ps -aq worker)
 ready pending
 curl -fsS "$base/settlements/pending" | jq -e '.postings==1'
 docker compose stop destination

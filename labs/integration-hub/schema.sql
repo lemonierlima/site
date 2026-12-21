@@ -39,3 +39,6 @@ LEFT JOIN LATERAL (
  sum(amount) FILTER(WHERE account='clearing') clearing,
  sum(amount) FILTER(WHERE account='destination') dest FROM journal WHERE id=s.id
 ) j ON true WHERE s.state IN ('posted','dead');
+CREATE OR REPLACE VIEW replayed_balances AS
+SELECT account, SUM(amount) + CASE WHEN account='source' THEN 10000000000 ELSE 0 END AS balance
+FROM journal GROUP BY account;
