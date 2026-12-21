@@ -103,6 +103,12 @@ export function CaseDetail({ slug }) {
     <div className="shell case-workspace" id="interactive-case">
       <div style={{minWidth:0}}>
         {index===0 && <LedgerPanel pt={pt}/>}
+        {index===1 && <section className="panel ledger">
+          <p className="eyebrow">Integration Hub · NestJS · RabbitMQ</p>
+          <h2>{pt?'Dez confirmações do mesmo pagamento. Quantos lançamentos?':'Ten confirmations for one payment. How many postings?'}</h2>
+          <p>{pt?'O laboratório envia dez requisições simultâneas por cenário. O PostgreSQL guarda o histórico de cada tentativa e impede que a mesma liquidação gere dois lançamentos.':'The lab sends ten concurrent requests per scenario. PostgreSQL records each attempt and prevents duplicate postings for the same settlement.'}</p>
+          <a className="text-link" href="https://github.com/lemonierlima/site/tree/feat/integration-hub/labs/integration-hub">{pt?'Ver arquitetura, código e testes':'Explore architecture, code and tests'} ↗</a>
+        </section>}
         <CaseLab t={t} index={index}/>
       </div>
       <aside className="case-story">

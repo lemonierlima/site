@@ -45,7 +45,9 @@ function IntegrationModel({copy,t}) {
       <div className="flow-main">{[copy.source,copy.queue,copy.consumer,copy.destination].map((n,i)=><div className={'flow-step '+(i===3&&scenario===2?'inactive':'')} key={n}><span className="node-indicator" aria-hidden="true"/>{n}</div>)}</div>
       <div className="flow-branches"><div className={'flow-branch '+(scenario!==0?'active':'')}><span className="node-indicator" aria-hidden="true"/>{copy.retry}</div><div className={'flow-branch '+(scenario===2?'active failure':'')}><span className="node-indicator" aria-hidden="true"/>{copy.dead}</div></div>
     </div>
-    <div className={'scenario-result scenario-'+scenario} role="status"><strong data-testid="model-result">{copy.statuses[scenario]}</strong><p>{copy.explanations[scenario]}</p></div>
+    <div className={'scenario-result scenario-'+scenario} role="status"><strong data-testid="model-result">{copy.statuses[scenario]}</strong><p>{copy.explanations[scenario]}</p>
+      <p style={{marginTop:12}}>{t.lang==='en'?'Expected in Integration Hub':'Resultado esperado no Integration Hub'}</p>
+      <strong>{t.lang==='en'?['1 attempt · 1 posting','2 attempts · 1 posting','3 attempts · 0 postings · DLQ'][scenario]:['1 tentativa · 1 lançamento','2 tentativas · 1 lançamento','3 tentativas · 0 lançamentos · DLQ'][scenario]}</strong></div>
   </>
 }
 export default function CaseLab({t,index}) {
