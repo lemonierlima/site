@@ -8,11 +8,8 @@ services:
       interval: 3s
       retries: 30
   objects:
-    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
-    command: server /data
+    image: motoserver/moto:5.1.5
     environment:
-      MINIO_ROOT_USER: labdemo
-      MINIO_ROOT_PASSWORD: synthetic-demo
   api:
     build: .
     restart: on-failure

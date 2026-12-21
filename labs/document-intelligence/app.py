@@ -16,7 +16,7 @@ def db():
 @asynccontextmanager
 async def lifespan(app):
     global store
-    store=Minio('objects:9000',access_key=os.environ['ACCESS'],secret_key=os.environ['SECRET'],secure=False)
+    store=Minio(os.getenv('S3_ENDPOINT','objects:5000'),region='us-east-1',access_key=os.environ['ACCESS'],secret_key=os.environ['SECRET'],secure=False)
     if not store.bucket_exists(bucket):
         store.make_bucket(bucket)
     with db() as c:
