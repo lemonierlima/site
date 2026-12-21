@@ -47,3 +47,15 @@ For N documents, manual cost M per item, processing cost P, reviewed fraction R,
 ## Português
 
 A conferência separa qualidade de leitura e consistência dos valores. O exemplo 234501 tem diferença de R$ 5,00 mesmo com leitura correta. O painel do portfólio usa resultados gravados. O percentual de economia do case profissional pertence a outra iniciativa.
+
+## SQL Server 2022 | Cost of fetching the next 50 reviews
+
+Run `bash labs/document-intelligence/sqlserver/run.sh` from the repository root with Docker on x86-64, Python 3 and OpenSSL. The script accepts the SQL Server Developer EULA for a disposable local test, exposes no ports and removes the container on exit.
+
+[Queue procedure and test](sqlserver/queue.sql) · [I/O regression gate](sqlserver/verify.py)
+
+The SQL lab consumes the recorded OCR JSON, independently checks the three arithmetic scenarios and expands them into one million synthetic events for 20 tenants. Only a fraction of flagged items remain open. This models a backlog, not a million OCR calls. PostgreSQL remains the API store.
+
+The same procedure retrieves the first 50 pending records for tenant 7 on January 6, 2026, ordered by time and ID. The half-open range avoids a function on the timestamp. A literal pending flag makes the filtered index eligible. Equality on tenant precedes the time range. Including invoice and amount avoids fetching the wide evidence column. The trade-off is extra storage and maintenance as reviews close. The test reports both index sizes.
+
+The procedure runs once per design with MAXDOP 1 and no forced index. Compare Inbox logical reads from STATISTICS IO, excluding temporary tables and index construction. Two EXCEPT checks protect result equivalence. For further analysis inspect actual plans in SSMS for sorting, lookups and estimated versus actual rows. Repeat for different queue densities before adopting the index. This experiment does not establish latency or throughput in production.

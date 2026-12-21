@@ -11,6 +11,6 @@ for i in {1..60}; do
   if query -l 2 -Q 'SELECT 1' >/dev/null 2>&1; then break; fi
   sleep 2
 done
-{ python3 -c "import json; print(\"DECLARE @ocr nvarchar(max)=N'\"+json.dumps(json.load(open('../report.json'))).replace(chr(39),chr(39)*2)+\"';\")"
+{ python3 -c "import json; print(\"DECLARE @ocr nvarchar(max)=N'\"+json.dumps(json.load(open('../report.json')),indent=2).replace(chr(39),chr(39)*2)+\"';\")"
   cat queue.sql
 } | query 2>&1 | tee /dev/stderr | python3 verify.py
