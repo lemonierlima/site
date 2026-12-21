@@ -1,0 +1,740 @@
+{
+  "summary": {
+    "count": 30,
+    "exact": 30,
+    "matched": 10,
+    "missed": 0
+  },
+  "records": [
+    {
+      "lines": [
+        "INVOICE 234500",
+        "SUBTOTAL 120.00",
+        "TAX 12.00",
+        "TOTAL 132.00"
+      ],
+      "fields": {
+        "INVOICE": "234500",
+        "SUBTOTAL": 12000,
+        "TAX": 1200,
+        "TOTAL": 13200
+      },
+      "confidence": 94.88,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234500",
+        "SUBTOTAL 120.00",
+        "TAX 12.00",
+        "TOTAL 132.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234501",
+        "SUBTOTAL 121.00",
+        "TAX 12.00",
+        "TOTAL 138.00"
+      ],
+      "fields": {
+        "INVOICE": "234501",
+        "SUBTOTAL": 12100,
+        "TAX": 1200,
+        "TOTAL": 13800
+      },
+      "confidence": 95.43,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234501",
+        "SUBTOTAL 121.00",
+        "TAX 12.00",
+        "TOTAL 138.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234502",
+        "SUBTOTAL 122.00",
+        "TOTAL 134.00"
+      ],
+      "fields": {
+        "INVOICE": "234502",
+        "SUBTOTAL": 12200,
+        "TOTAL": 13400
+      },
+      "confidence": 95.21,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234502",
+        "SUBTOTAL 122.00",
+        "TOTAL 134.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234503",
+        "SUBTOTAL 123.00",
+        "TAX 12.00",
+        "TOTAL 135.00"
+      ],
+      "fields": {
+        "INVOICE": "234503",
+        "SUBTOTAL": 12300,
+        "TAX": 1200,
+        "TOTAL": 13500
+      },
+      "confidence": 95.49,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234503",
+        "SUBTOTAL 123.00",
+        "TAX 12.00",
+        "TOTAL 135.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234504",
+        "SUBTOTAL 124.00",
+        "TAX 12.00",
+        "TOTAL 141.00"
+      ],
+      "fields": {
+        "INVOICE": "234504",
+        "SUBTOTAL": 12400,
+        "TAX": 1200,
+        "TOTAL": 14100
+      },
+      "confidence": 94.88,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234504",
+        "SUBTOTAL 124.00",
+        "TAX 12.00",
+        "TOTAL 141.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234505",
+        "SUBTOTAL 125.00",
+        "TOTAL 137.00"
+      ],
+      "fields": {
+        "INVOICE": "234505",
+        "SUBTOTAL": 12500,
+        "TOTAL": 13700
+      },
+      "confidence": 95.45,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234505",
+        "SUBTOTAL 125.00",
+        "TOTAL 137.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234506",
+        "SUBTOTAL 126.00",
+        "TAX 12.00",
+        "TOTAL 138.00"
+      ],
+      "fields": {
+        "INVOICE": "234506",
+        "SUBTOTAL": 12600,
+        "TAX": 1200,
+        "TOTAL": 13800
+      },
+      "confidence": 95.65,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234506",
+        "SUBTOTAL 126.00",
+        "TAX 12.00",
+        "TOTAL 138.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234507",
+        "SUBTOTAL 127.00",
+        "TAX 12.00",
+        "TOTAL 144.00"
+      ],
+      "fields": {
+        "INVOICE": "234507",
+        "SUBTOTAL": 12700,
+        "TAX": 1200,
+        "TOTAL": 14400
+      },
+      "confidence": 94.63,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234507",
+        "SUBTOTAL 127.00",
+        "TAX 12.00",
+        "TOTAL 144.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234508",
+        "SUBTOTAL 128.00",
+        "TOTAL 140.00"
+      ],
+      "fields": {
+        "INVOICE": "234508",
+        "SUBTOTAL": 12800,
+        "TOTAL": 14000
+      },
+      "confidence": 95.32,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234508",
+        "SUBTOTAL 128.00",
+        "TOTAL 140.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234509",
+        "SUBTOTAL 129.00",
+        "TAX 12.00",
+        "TOTAL 141.00"
+      ],
+      "fields": {
+        "INVOICE": "234509",
+        "SUBTOTAL": 12900,
+        "TAX": 1200,
+        "TOTAL": 14100
+      },
+      "confidence": 95.5,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234509",
+        "SUBTOTAL 129.00",
+        "TAX 12.00",
+        "TOTAL 141.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234510",
+        "SUBTOTAL 130.00",
+        "TAX 12.00",
+        "TOTAL 147.00"
+      ],
+      "fields": {
+        "INVOICE": "234510",
+        "SUBTOTAL": 13000,
+        "TAX": 1200,
+        "TOTAL": 14700
+      },
+      "confidence": 95.4,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234510",
+        "SUBTOTAL 130.00",
+        "TAX 12.00",
+        "TOTAL 147.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234511",
+        "SUBTOTAL 131.00",
+        "TOTAL 143.00"
+      ],
+      "fields": {
+        "INVOICE": "234511",
+        "SUBTOTAL": 13100,
+        "TOTAL": 14300
+      },
+      "confidence": 95.26,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234511",
+        "SUBTOTAL 131.00",
+        "TOTAL 143.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234512",
+        "SUBTOTAL 132.00",
+        "TAX 12.00",
+        "TOTAL 144.00"
+      ],
+      "fields": {
+        "INVOICE": "234512",
+        "SUBTOTAL": 13200,
+        "TAX": 1200,
+        "TOTAL": 14400
+      },
+      "confidence": 94.88,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234512",
+        "SUBTOTAL 132.00",
+        "TAX 12.00",
+        "TOTAL 144.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234513",
+        "SUBTOTAL 133.00",
+        "TAX 12.00",
+        "TOTAL 150.00"
+      ],
+      "fields": {
+        "INVOICE": "234513",
+        "SUBTOTAL": 13300,
+        "TAX": 1200,
+        "TOTAL": 15000
+      },
+      "confidence": 95.5,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234513",
+        "SUBTOTAL 133.00",
+        "TAX 12.00",
+        "TOTAL 150.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234514",
+        "SUBTOTAL 134.00",
+        "TOTAL 146.00"
+      ],
+      "fields": {
+        "INVOICE": "234514",
+        "SUBTOTAL": 13400,
+        "TOTAL": 14600
+      },
+      "confidence": 95.46,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234514",
+        "SUBTOTAL 134.00",
+        "TOTAL 146.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234515",
+        "SUBTOTAL 135.00",
+        "TAX 12.00",
+        "TOTAL 147.00"
+      ],
+      "fields": {
+        "INVOICE": "234515",
+        "SUBTOTAL": 13500,
+        "TAX": 1200,
+        "TOTAL": 14700
+      },
+      "confidence": 95.42,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234515",
+        "SUBTOTAL 135.00",
+        "TAX 12.00",
+        "TOTAL 147.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234516",
+        "SUBTOTAL 136.00",
+        "TAX 12.00",
+        "TOTAL 153.00"
+      ],
+      "fields": {
+        "INVOICE": "234516",
+        "SUBTOTAL": 13600,
+        "TAX": 1200,
+        "TOTAL": 15300
+      },
+      "confidence": 94.88,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234516",
+        "SUBTOTAL 136.00",
+        "TAX 12.00",
+        "TOTAL 153.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234517",
+        "SUBTOTAL 137.00",
+        "TOTAL 149.00"
+      ],
+      "fields": {
+        "INVOICE": "234517",
+        "SUBTOTAL": 13700,
+        "TOTAL": 14900
+      },
+      "confidence": 95.63,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234517",
+        "SUBTOTAL 137.00",
+        "TOTAL 149.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234518",
+        "SUBTOTAL 138.00",
+        "TAX 12.00",
+        "TOTAL 150.00"
+      ],
+      "fields": {
+        "INVOICE": "234518",
+        "SUBTOTAL": 13800,
+        "TAX": 1200,
+        "TOTAL": 15000
+      },
+      "confidence": 95.88,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234518",
+        "SUBTOTAL 138.00",
+        "TAX 12.00",
+        "TOTAL 150.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234519",
+        "SUBTOTAL 139.00",
+        "TAX 12.00",
+        "TOTAL 156.00"
+      ],
+      "fields": {
+        "INVOICE": "234519",
+        "SUBTOTAL": 13900,
+        "TAX": 1200,
+        "TOTAL": 15600
+      },
+      "confidence": 94.14,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234519",
+        "SUBTOTAL 139.00",
+        "TAX 12.00",
+        "TOTAL 156.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234520",
+        "SUBTOTAL 140.00",
+        "TOTAL 152.00"
+      ],
+      "fields": {
+        "INVOICE": "234520",
+        "SUBTOTAL": 14000,
+        "TOTAL": 15200
+      },
+      "confidence": 93.93,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234520",
+        "SUBTOTAL 140.00",
+        "TOTAL 152.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234521",
+        "SUBTOTAL 141.00",
+        "TAX 12.00",
+        "TOTAL 153.00"
+      ],
+      "fields": {
+        "INVOICE": "234521",
+        "SUBTOTAL": 14100,
+        "TAX": 1200,
+        "TOTAL": 15300
+      },
+      "confidence": 95.5,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234521",
+        "SUBTOTAL 141.00",
+        "TAX 12.00",
+        "TOTAL 153.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234522",
+        "SUBTOTAL 142.00",
+        "TAX 12.00",
+        "TOTAL 159.00"
+      ],
+      "fields": {
+        "INVOICE": "234522",
+        "SUBTOTAL": 14200,
+        "TAX": 1200,
+        "TOTAL": 15900
+      },
+      "confidence": 95.66,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234522",
+        "SUBTOTAL 142.00",
+        "TAX 12.00",
+        "TOTAL 159.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234523",
+        "SUBTOTAL 143.00",
+        "TOTAL 155.00"
+      ],
+      "fields": {
+        "INVOICE": "234523",
+        "SUBTOTAL": 14300,
+        "TOTAL": 15500
+      },
+      "confidence": 93.82,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234523",
+        "SUBTOTAL 143.00",
+        "TOTAL 155.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234524",
+        "SUBTOTAL 144.00",
+        "TAX 12.00",
+        "TOTAL 156.00"
+      ],
+      "fields": {
+        "INVOICE": "234524",
+        "SUBTOTAL": 14400,
+        "TAX": 1200,
+        "TOTAL": 15600
+      },
+      "confidence": 94.88,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234524",
+        "SUBTOTAL 144.00",
+        "TAX 12.00",
+        "TOTAL 156.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234525",
+        "SUBTOTAL 145.00",
+        "TAX 12.00",
+        "TOTAL 162.00"
+      ],
+      "fields": {
+        "INVOICE": "234525",
+        "SUBTOTAL": 14500,
+        "TAX": 1200,
+        "TOTAL": 16200
+      },
+      "confidence": 95.5,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234525",
+        "SUBTOTAL 145.00",
+        "TAX 12.00",
+        "TOTAL 162.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234526",
+        "SUBTOTAL 146.00",
+        "TOTAL 158.00"
+      ],
+      "fields": {
+        "INVOICE": "234526",
+        "SUBTOTAL": 14600,
+        "TOTAL": 15800
+      },
+      "confidence": 96.01,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234526",
+        "SUBTOTAL 146.00",
+        "TOTAL 158.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234527",
+        "SUBTOTAL 147.00",
+        "TAX 12.00",
+        "TOTAL 159.00"
+      ],
+      "fields": {
+        "INVOICE": "234527",
+        "SUBTOTAL": 14700,
+        "TAX": 1200,
+        "TOTAL": 15900
+      },
+      "confidence": 94.78,
+      "flags": [],
+      "route": "matched",
+      "expected": "matched",
+      "truth": [
+        "INVOICE 234527",
+        "SUBTOTAL 147.00",
+        "TAX 12.00",
+        "TOTAL 159.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234528",
+        "SUBTOTAL 148.00",
+        "TAX 12.00",
+        "TOTAL 165.00"
+      ],
+      "fields": {
+        "INVOICE": "234528",
+        "SUBTOTAL": 14800,
+        "TAX": 1200,
+        "TOTAL": 16500
+      },
+      "confidence": 94.88,
+      "flags": [
+        "arithmetic"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234528",
+        "SUBTOTAL 148.00",
+        "TAX 12.00",
+        "TOTAL 165.00"
+      ]
+    },
+    {
+      "lines": [
+        "INVOICE 234529",
+        "SUBTOTAL 149.00",
+        "TOTAL 161.00"
+      ],
+      "fields": {
+        "INVOICE": "234529",
+        "SUBTOTAL": 14900,
+        "TOTAL": 16100
+      },
+      "confidence": 95.7,
+      "flags": [
+        "missing"
+      ],
+      "route": "review",
+      "expected": "review",
+      "truth": [
+        "INVOICE 234529",
+        "SUBTOTAL 149.00",
+        "TOTAL 161.00"
+      ]
+    }
+  ]
+}

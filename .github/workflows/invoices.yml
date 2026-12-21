@@ -1,0 +1,24 @@
+name: Invoice validation
+on:
+  push:
+    paths: ['labs/document-intelligence/**', '.github/workflows/invoices.yml']
+  pull_request:
+    paths: ['labs/document-intelligence/**', '.github/workflows/invoices.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: labs/document-intelligence
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build -d --wait --wait-timeout 120
+      - run: docker compose exec -T api python -m unittest -v
+      - run: docker compose exec -T api python benchmark.py
+      - if: failure()
+        run: docker compose logs --tail 20 api objects
+      - if: always()
+        run: docker compose down -v
