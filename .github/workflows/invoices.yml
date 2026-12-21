@@ -22,3 +22,9 @@ jobs:
         run: docker compose logs --tail 20 api objects
       - if: always()
         run: docker compose down -v
+  tuning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash labs/document-intelligence/sqlserver/run.sh
