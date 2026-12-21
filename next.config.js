@@ -1,6 +1,5 @@
 module.exports = {
-    reactStrictMode: true,
-    images: {
-      domains: ["cdn.traction.one"],
-    },
-  };
+  reactStrictMode: true,
+  poweredByHeader: false,
+  i18n: { locales: ['en', 'pt-BR'], defaultLocale: 'en', localeDetection: false }
+}

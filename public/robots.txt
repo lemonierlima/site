@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.lemonier.com.br/sitemap.xml

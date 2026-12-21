@@ -1,25 +1,8 @@
 {
-  "name": "Site",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "keywords": [],
-  "author": "Lemonier Lima",
-  "license": "ISC",
-  "dependencies": {
-    "bootstrap": "^5.1.3",
-    "next": "^12.1.5-canary.4",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
-  },
-  "devDependencies": {
-    "eslint": "7.32.0",
-    "eslint-config-next": "12.0.4"
-  }
+  "name": "lemonier-lima-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "engines": { "node": "24.x" },
+  "dependencies": { "next": "16.5.3", "react": "19.3.1", "react-dom": "19.3.1" }
 }
