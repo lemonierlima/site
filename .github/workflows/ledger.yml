@@ -1,0 +1,50 @@
+name: Ledger verification
+on:
+  pull_request:
+    paths: ['labs/ledger-api/**', '.github/workflows/ledger.yml']
+  push:
+    branches: [master, feat/professional-portfolio-2026]
+    paths: ['labs/ledger-api/**', '.github/workflows/ledger.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: labs/ledger-api/server
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start isolated lab
+        run: docker compose up --build -d --wait
+      - name: Verify API and collect coverage
+        run: docker compose exec -T api npm run coverage
+      - name: Measure and check performance
+        run: |
+          docker compose exec -T api npm run bench
+          docker compose exec -T api node regression.cjs
+      - name: Verify observability stack
+        run: |
+          curl -fsS -D /tmp/headers 'http://127.0.0.1:3030/v1/statement?account=42' >/dev/null
+          id=$(awk 'tolower($1)=="x-trace-id:" {print $2}' /tmp/headers | tr -d '\r')
+          test -n "$id"
+          for i in {1..30}; do
+            if curl -fsS "http://127.0.0.1:16686/api/traces/$id" | grep -q 'SELECT ledger' &&
+              curl -fsS 'http://127.0.0.1:9090/api/v1/query?query=ledger_http_duration_seconds_count' | grep -q 'ledger_http_duration_seconds_count'; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+      - if: always()
+        run: docker compose cp api:/app/run.json run.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ledger-benchmark
+          path: labs/ledger-api/server/run.json
+          if-no-files-found: warn
+      - if: always()
+        run: docker compose down -v
