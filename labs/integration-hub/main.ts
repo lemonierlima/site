@@ -1,4 +1,5 @@
 import 'reflect-metadata'
+import {resourceFromAttributes} from '@opentelemetry/resources'
 import {Sse,Header} from '@nestjs/common'
 import {snapshot,stream,metrics} from './monitoring'
 import {ROOT_CONTEXT,trace} from '@opentelemetry/api'
@@ -12,8 +13,8 @@ import {NodeTracerProvider,AlwaysOnSampler,BatchSpanProcessor} from '@openteleme
 import {OTLPTraceExporter} from '@opentelemetry/exporter-trace-otlp-http'
 import {SpanStatusCode} from '@opentelemetry/api'
 
-const provider=new NodeTracerProvider({sampler:new AlwaysOnSampler(),spanProcessors:[
-  new BatchSpanProcessor(new OTLPTraceExporter())
+const provider=new NodeTracerProvider({resource:resourceFromAttributes({'service.name':process.env.OTEL_SERVICE_NAME||'integration-hub'}),sampler:new AlwaysOnSampler(),spanProcessors:[
+  new BatchSpanProcessor(new OTLPTraceExporter({url:process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT}))
 ]})
 const tracer=provider.getTracer('integration-hub')
 const db=new Pool({connectionString:process.env.DATABASE_URL})
